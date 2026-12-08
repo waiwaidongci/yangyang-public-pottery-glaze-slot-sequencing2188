@@ -120,3 +120,36 @@ Content-Type: application/json
   "dry_minimum": 360,
   "dry_maximum": 660
 }
+
+###
+
+# 5. 完结并登记早取（freed=true 放出台面空档），Expected HTTP 200
+POST {{base}}/v1/actions/review-glaze-turnover
+Content-Type: application/json
+
+{
+  "handoff": "fresh-review",
+  "expected_sequence": 2,
+  "action": "complete",
+  "actor": "op-mira",
+  "at": 1796683700,
+  "note": "陶坯提前取走，台架空出",
+  "collected_at": 1796681300,
+  "freed": true
+}
+
+###
+
+# 6. 完结后补录晚到取件（freed=false，先前并未空出），Expected HTTP 200
+POST {{base}}/v1/actions/record-handoff-collection
+Content-Type: application/json
+
+{
+  "handoff": "fresh-review",
+  "expected_sequence": 2,
+  "actor": "op-lin",
+  "recorded_at": 1796683020,
+  "collected_at": 1796681500,
+  "freed": false,
+  "note": "学员晚到，先前并未真正空出"
+}

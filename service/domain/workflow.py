@@ -37,6 +37,7 @@ ACTIONS = {
     "recommend-glaze-turnover": recommend,
     "open-glaze-turnover": handoffs.open_review,
     "review-glaze-turnover": transition,
+    "record-handoff-collection": handoffs.record_collection,
     "inspect-proposal": planning.inspect,
     "recheck-proposal": recheck,
     "list-proposals": planning.review_queue,
